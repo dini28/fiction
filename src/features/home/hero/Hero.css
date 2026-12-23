@@ -6,292 +6,313 @@
     --hero-glow: rgba(255, 70, 85, 0.5);
 }
 
-.hero-section {
+.champion-hero {
+    --slant: 5deg;
+    --header-height: 76px;
     position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    /* The sticky header takes up space above the hero */
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
+    min-height: 540px;
     overflow: hidden;
-    background-color: var(--hero-dark);
+    background: #000;
     color: var(--hero-light);
-    cursor: default;
 }
 
-/* --- Background & Video --- */
-.hero-background-wrapper {
+/* --- Background video: covers the hero, with YouTube's own bars cropped off --- */
+.champion-hero-video {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    opacity: 0;
     pointer-events: none;
+    /* The champion art does the fading on top; the video only waits for it to finish */
+    transition: opacity 0s 0.5s;
 }
 
-.video-container {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+.champion-hero-video.is-visible {
+    opacity: 1;
+    transition-delay: 0s;
 }
 
-/* Aspect Ratio Hack to ensure cover */
-.hero-video {
+.champion-hero-video iframe {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 100vw;
-    height: 56.25vw;
-    min-height: 100vh;
-    min-width: 177.78vh;
+    width: max(100vw, calc((100vh + 120px) * 16 / 9));
+    height: max(56.25vw, calc(100vh + 120px));
+    border: 0;
     transform: translate(-50%, -50%);
+}
+
+/* Keeps champion names readable over the footage */
+.champion-hero-video::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 11rem;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
+}
+
+/* --- Roster: slanted slices, the selected champion opens up --- */
+.champion-hero-roster {
+    position: absolute;
+    /* Overscan hides the triangles left at both edges by the slant */
+    inset: 0 -5vh;
+    display: flex;
+    gap: 4px;
+    transform: skewX(calc(var(--slant) * -1));
+}
+
+.champion-slice {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--hero-dark);
+    color: inherit;
+    font: inherit;
+    transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0s 0.5s;
+}
+
+/* With the video playing, closed slices become windows onto it */
+.has-video .champion-slice {
+    background: transparent;
+    box-shadow: 4px 0 0 #000;
+    transition: flex-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.has-video .champion-slice:not(.is-active) .champion-slice-art {
     opacity: 0;
-    transition: opacity 1.5s ease-out;
 }
 
-.hero-video.is-loaded {
-    opacity: 1;
+.champion-slice.is-active {
+    flex-grow: 3.6;
 }
 
-.hero-overlay {
+/* Fixed-width art keeps each face still while its slice opens and closes */
+.champion-slice-art {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(15, 25, 35, 0.4) 0%, rgba(15, 25, 35, 0.95) 100%),
-        linear-gradient(to bottom, rgba(15, 25, 35, 0.2) 0%, rgba(15, 25, 35, 0.9) 100%);
-    z-index: 1;
-}
-
-/* --- Content Layout --- */
-.hero-content {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    width: 100%;
-    max-width: 1200px;
-    padding: 8rem 2rem;
-    gap: 1.5rem;
-    margin: 0 auto;
-}
-
-/* --- Badge --- */
-.hero-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.badge-text {
-    font-family: var(--font-secondary);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--hero-primary);
-    text-transform: uppercase;
-    border: 1px solid rgba(255, 70, 85, 0.3);
-    padding: 0.5em 1.5em;
-    background: rgba(15, 25, 35, 0.6);
-    backdrop-filter: blur(4px);
-    position: relative;
-}
-
-.badge-text::before,
-.badge-text::after {
-    content: '';
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: var(--hero-primary);
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.badge-text::before {
-    left: -2px;
-}
-
-.badge-text::after {
-    right: -2px;
-}
-
-/* --- Main Title --- */
-.main-title {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    line-height: 0.9;
-    text-transform: uppercase;
-    font-weight: 700;
-    width: 100%;
-}
-
-.main-title .line {
-    display: block;
-    text-align: center;
-    width: 100%;
-}
-
-.main-title .line-top {
-    font-size: clamp(3rem, 6vw, 5rem);
-    letter-spacing: 0.05em;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--hero-light);
-    opacity: 0.8;
-}
-
-.main-title .line-bottom {
-    font-size: clamp(4rem, 10vw, 9rem);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    color: var(--hero-light);
-    text-shadow: 0 0 40px var(--hero-glow);
-    position: relative;
-    z-index: 2;
-}
-
-/* --- Subtitle --- */
-.hero-subtitle {
-    font-family: var(--font-secondary);
-    font-size: 1.125rem;
-    letter-spacing: 0.8em;
-    text-transform: uppercase;
-    color: var(--hero-primary);
-    font-weight: 600;
-    margin-top: -0.5rem;
-    text-align: center;
-    width: 100%;
-}
-
-/* --- Description --- */
-.hero-description {
-    max-width: 500px;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #b0b0b0;
-    margin-top: 1rem;
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* --- CTA Button --- */
-.hero-cta {
-    font-family: var(--font-secondary);
-    margin-top: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-}
-
-/* --- Decorations --- */
-.hero-decorations {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.deco-line {
-    position: absolute;
-    background: var(--hero-dim);
-    opacity: 0.3;
-}
-
-.deco-line-1 {
-    top: 20%;
-    left: 10%;
-    width: 1px;
-    height: 100px;
-}
-
-.deco-line-1::after {
-    content: '';
-    position: absolute;
+    top: 0;
     bottom: 0;
-    left: -2px;
-    width: 5px;
-    height: 5px;
-    background: var(--hero-primary);
+    left: 50%;
+    width: max(150vh, 62vw);
+    transform: translateX(-50%) skewX(var(--slant));
+    transition: opacity 0.5s ease;
 }
 
-.deco-line-2 {
-    bottom: 15%;
-    right: 15%;
-    width: 150px;
-    height: 1px;
+.champion-slice-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    filter: grayscale(1) brightness(0.42);
+    transition: filter 0.4s ease;
 }
 
-.deco-shape {
+.champion-slice.is-active img {
+    filter: none;
+}
+
+/* Keeps names readable over bright art */
+.champion-slice-art::after {
+    content: '';
     position: absolute;
-    top: 15%;
-    right: 10%;
-    width: 120px;
-    height: 120px;
-    color: var(--hero-primary);
-    opacity: 0.2;
+    inset: 0 0 auto;
+    height: 11rem;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
 }
 
-.spinning-shape {
-    animation: spin 20s linear infinite;
+.champion-slice-label {
+    position: absolute;
+    top: 1.75rem;
+    left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-align: left;
+    white-space: nowrap;
+    transform: skewX(var(--slant));
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
 }
 
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+.champion-slice:first-child .champion-slice-label {
+    left: calc(5vh + 1rem);
 }
 
-/* --- Mobile Responsiveness --- */
-@media (max-width: 768px) {
-    .main-title .line-top {
-        -webkit-text-stroke: 0;
-        color: rgba(236, 232, 225, 0.5);
+.champion-slice-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.champion-slice-game {
+    font-size: 1rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.champion-slice.is-active .champion-slice-game {
+    opacity: 1;
+    transition-delay: 0.2s;
+}
+
+.champion-slice:focus-visible {
+    outline: 3px solid var(--hero-primary);
+    outline-offset: -6px;
+}
+
+.champion-hero-toggle {
+    position: absolute;
+    /* Below the row of champion names */
+    top: 5.5rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--hero-light);
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--hero-light);
+    font-size: 1rem;
+}
+
+.champion-hero-toggle:hover {
+    background: var(--hero-light);
+    color: #000;
+}
+
+.champion-hero-toggle:focus-visible {
+    outline: 3px solid var(--hero-primary);
+    outline-offset: 4px;
+}
+
+/* --- Copy: sits over the roster, lets the pointer through to the slices --- */
+.champion-hero-content {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 14rem clamp(1.25rem, 4vw, 4rem) clamp(1.75rem, 5vh, 3.5rem);
+    background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 40%, transparent 100%);
+    pointer-events: none;
+}
+
+.champion-hero-title {
+    font-size: clamp(3rem, 8.6vw, 8.5rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.champion-hero-title span {
+    display: block;
+}
+
+.champion-hero-aside {
+    flex: 0 1 25rem;
+}
+
+.champion-hero-aside p {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.champion-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.champion-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    border: 2px solid var(--hero-light);
+    color: var(--hero-light);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    pointer-events: auto;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.champion-hero-btn:hover {
+    background: var(--hero-light);
+    color: var(--hero-dark);
+}
+
+.champion-hero-btn--primary {
+    border-color: var(--hero-primary);
+    background: var(--hero-primary);
+    color: #000;
+}
+
+.champion-hero-btn--primary:hover {
+    border-color: var(--hero-light);
+}
+
+.champion-hero-btn:focus-visible {
+    outline: 3px solid var(--hero-light);
+    outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+    .champion-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
     }
 
-    .hero-content {
-        gap: 1rem;
-        padding: 6rem 1rem;
+    .champion-hero-aside {
+        flex-basis: auto;
+        max-width: 30rem;
     }
 
-    .hero-description {
-        font-size: 0.9rem;
-        padding: 0 1rem;
+    .champion-hero-title {
+        font-size: clamp(3rem, 15vw, 6.5rem);
     }
 
-    .primary-button {
-        padding: 1rem 2.5rem;
+    .champion-slice.is-active {
+        flex-grow: 5;
     }
 
-    .deco-shape {
-        width: 60px;
-        height: 60px;
-        top: 10%;
-        right: 5%;
+    /* Closed slices are too narrow for a name; they stay tappable */
+    .champion-slice:not(.is-active) .champion-slice-label {
+        opacity: 0;
     }
 }
 
 @media (max-width: 480px) {
-    .hero-content {
-        padding: 4rem 1rem;
+    .champion-hero-aside p {
+        font-size: 1rem;
     }
 
-    .main-title .line-top {
-        font-size: 10vw;
+    .champion-hero-actions {
+        flex-wrap: nowrap;
     }
 
-    .main-title .line-bottom {
-        font-size: 14vw;
-        line-height: 1.1;
+    .champion-hero-btn {
+        padding: 0 1.1rem;
+        font-size: 1rem;
+        white-space: nowrap;
     }
+}
 
-    .badge-text {
-        font-size: 0.75rem;
-        padding: 0.4em 1em;
+@media (prefers-reduced-motion: reduce) {
+    .champion-slice,
+    .champion-slice-art,
+    .champion-hero-video,
+    .champion-slice-art img,
+    .champion-slice-game {
+        transition: none;
     }
 }

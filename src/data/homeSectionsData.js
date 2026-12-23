@@ -1,18 +1,11 @@
-import { faTwitch, faDiscord, faYoutube } from '@fortawesome/free-brands-svg-icons';
-import { faTrophy, faUsers } from '@fortawesome/free-solid-svg-icons';
-
+import { socialLinks } from './socialLinks';
 
 export const communityData = {
-    stats: [
-        { label: "Active Members", value: "125K+", icon: faUsers },
-        { label: "Daily Matches", value: "850+", icon: faTrophy },
-        { label: "Online Now", value: "4.2K", icon: faDiscord }
-    ],
-    title: "Join the Squad",
-    description: "Connect with players, find your duo, and participate in exclusive tournaments. The Fiction Games community is waiting for you.",
-    links: [
-        { label: "Join Discord", url: "#", icon: faDiscord, primary: true },
-        { label: "Watch Stream", url: "#", icon: faTwitch },
-        { label: "Youtube", url: "#", icon: faYoutube }
+    title: "Join the squad",
+    description: "Find your duo, jump into community nights, and hear about drops first. It all happens on our Discord.",
+    invite: { label: "Join us on Discord", url: socialLinks.discord },
+    channels: [
+        { label: "Twitch", url: socialLinks.twitch },
+        { label: "YouTube", url: socialLinks.youtube }
     ]
 };

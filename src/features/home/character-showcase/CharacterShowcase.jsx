@@ -1,134 +1,152 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useEffect, useRef, useState } from 'react';
+import { scrollToPosition } from '../../../components/ui/SmoothScroll/scrollLock';
 import { characters } from '../../../data/characters';
 import './CharacterShowcase.css';
 
+const KEY_STEPS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+
+// Keep in step with the matching media query in CharacterShowcase.css.
+// Without it, the section is one screen and the roles are simply buttons.
+const SCROLL_QUERY = '(min-height: 600px) and (prefers-reduced-motion: no-preference)';
+
+// Each portrait rests for the first and last 30% of its step and slides in between.
+const slideProgress = (value) => {
+    const t = Math.min(1, Math.max(0, (value - 0.3) / 0.4));
+    return t * t * (3 - 2 * t);
+};
+
 const CharacterShowcase = () => {
-    const containerRef = useRef(null);
-    const triggerRef = useRef(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const sectionRef = useRef(null);
+    const stageRef = useRef(null);
+    const imageRefs = useRef([]);
+    const tabRefs = useRef([]);
+    const champion = characters[activeIndex];
 
-    useGSAP(() => {
-        if (!containerRef.current) return;
+    const getStepLength = () =>
+        (sectionRef.current.offsetHeight - stageRef.current.offsetHeight) / (characters.length - 1);
 
-        const mm = gsap.matchMedia();
+    useEffect(() => {
+        const query = window.matchMedia(SCROLL_QUERY);
 
-        mm.add("(min-width: 769px)", () => {
-            const sections = gsap.utils.toArray('.char-panel');
-            const totalPanels = sections.length;
+        const update = () => {
+            const images = imageRefs.current;
+            if (!query.matches) {
+                images.forEach((img) => { img.style.transform = ''; });
+                return;
+            }
 
-            if (totalPanels < 2) return;
+            const { top, bottom } = sectionRef.current.getBoundingClientRect();
+            // Portraits waiting below the frame are clipped, so lazy loading would fetch them too late
+            if (top < window.innerHeight * 2 && bottom > 0) {
+                images.forEach((img) => { img.loading = 'eager'; });
+            }
 
-            // Horizontal Scroll Animation
-            const horizontalTween = gsap.to(containerRef.current, {
-                xPercent: -100 * (totalPanels - 1) / totalPanels,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: triggerRef.current,
-                    pin: true,
-                    scrub: 1,
-                    end: () => "+=" + (containerRef.current ? containerRef.current.offsetWidth : 3000),
-                    snap: 1 / (totalPanels - 1),
-                    invalidateOnRefresh: true
-                }
+            const last = characters.length - 1;
+            const position = Math.min(last, Math.max(0, -top / getStepLength()));
+            images.forEach((img, index) => {
+                const entering = index === 0 ? 1 : slideProgress(position - (index - 1));
+                const leaving = slideProgress(position - index);
+                img.style.transform = `translateY(${(1 - entering) * 100 - leaving * 25}%)`;
             });
+            setActiveIndex(Math.round(position));
+        };
 
-            // Parallax effects for images (Translate X instead of background position)
-            sections.forEach((section) => {
-                const img = section.querySelector('img');
-                if (img) {
-                    gsap.fromTo(img,
-                        { x: -50 },
-                        {
-                            x: 50,
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: section,
-                                containerAnimation: horizontalTween,
-                                start: "left right",
-                                end: "right left",
-                                scrub: true
-                            }
-                        }
-                    );
-                }
-            });
-        });
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        query.addEventListener('change', update);
+        return () => {
+            window.removeEventListener('scroll', update);
+            window.removeEventListener('resize', update);
+            query.removeEventListener('change', update);
+        };
+    }, []);
 
-        mm.add("(max-width: 768px)", () => {
-            const panels = gsap.utils.toArray('.char-panel:not(.char-intro-panel)');
+    const selectChampion = (index) => {
+        if (window.matchMedia(SCROLL_QUERY).matches) {
+            const sectionTop = sectionRef.current.getBoundingClientRect().top + window.scrollY;
+            scrollToPosition(sectionTop + index * getStepLength());
+        } else {
+            setActiveIndex(index);
+        }
+    };
 
-            panels.forEach((panel) => {
-                const info = panel.querySelector('.char-info');
+    const handleKeyDown = (e) => {
+        const last = characters.length - 1;
+        // The focused role, not the active one: scrolling may still be catching up
+        const current = tabRefs.current.indexOf(e.target);
+        let next;
+        if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = last;
+        else if (KEY_STEPS[e.key]) next = (current + KEY_STEPS[e.key] + characters.length) % characters.length;
+        else return;
 
-                gsap.fromTo(info,
-                    { y: 50, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 1,
-                        scrollTrigger: {
-                            trigger: panel,
-                            start: "top 80%",
-                            end: "top 20%",
-                            toggleActions: "play none none reverse"
-                        }
-                    }
-                );
-            });
-        });
-
-
-        // Scroll Indicator Pulse
-        gsap.to(".scroll-indicator", {
-            y: 10,
-            opacity: 0.5,
-            duration: 1.5,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut"
-        });
-
-    }, { scope: containerRef });
+        e.preventDefault();
+        selectChampion(next);
+        tabRefs.current[next].focus({ preventScroll: true });
+    };
 
     return (
-        <section className="char-showcase-wrapper" ref={triggerRef}>
-            <div className="char-showcase-container" ref={containerRef}>
-                <div className="char-intro-panel">
-                    <div className="char-intro-content">
-                        <h2>CHOOSE YOUR<br /><span className="highlight">CHAMPION</span></h2>
-                        <p>Distinct Classes. Infinite Possibilities.</p>
-                        <div className="scroll-indicator">
-                            <span className="desktop-text">SCROLL TO EXPLORE &rarr;</span>
-                            <span className="mobile-text">SCROLL DOWN TO EXPLORE &darr;</span>
-                        </div>
-                    </div>
+        <section
+            ref={sectionRef}
+            className="champions"
+            id="champions"
+            aria-labelledby="champions-title"
+            style={{ '--champion-color': champion.color }}
+        >
+            <div className="champions-stage" ref={stageRef}>
+                <div className="champions-art" aria-hidden="true">
+                    {characters.map((char, index) => (
+                        <img
+                            key={char.id}
+                            ref={(el) => { imageRefs.current[index] = el; }}
+                            src={char.image}
+                            alt=""
+                            className={index === activeIndex ? 'is-active' : ''}
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    ))}
                 </div>
 
-                {characters.map((char) => (
-                    <div className="char-panel" key={char.id}>
-                        <div className="char-visual">
-                            <img src={char.image} alt={char.name} className="char-img" />
-                        </div>
-                        <div className="char-overlay"></div>
-                        <div className="char-info">
-                            <div className='char-info-header'>
-                                <div className="char-role-icon" style={{ color: char.color }}>
-                                    <FontAwesomeIcon icon={char.icon} />
-                                </div>
-                                <div className='char-info-header-text'>
-                                    <h4 className="char-name">{char.name}</h4>
-                                    <h5 className="char-title" style={{ color: char.color }}>{char.title}</h5>
-                                </div>
-                            </div>
-                            <div className="char-role" style={{ borderColor: char.color, color: char.color }}>
+                <div className="champions-content">
+                    <h2 id="champions-title">Choose your champion</h2>
+
+                    <div
+                        className="champions-roles"
+                        role="tablist"
+                        aria-labelledby="champions-title"
+                        aria-orientation="vertical"
+                        onKeyDown={handleKeyDown}
+                    >
+                        {characters.map((char, index) => (
+                            <button
+                                key={char.id}
+                                ref={(el) => { tabRefs.current[index] = el; }}
+                                type="button"
+                                role="tab"
+                                id={`champion-tab-${char.id}`}
+                                aria-selected={index === activeIndex}
+                                aria-controls="champion-story"
+                                tabIndex={index === activeIndex ? 0 : -1}
+                                onClick={() => selectChampion(index)}
+                            >
                                 {char.role}
-                            </div>
-                            <p className="char-desc">{char.desc}</p>
-                        </div>
+                            </button>
+                        ))}
                     </div>
-                ))}
+
+                    <div
+                        className="champions-story"
+                        id="champion-story"
+                        role="tabpanel"
+                        aria-labelledby={`champion-tab-${champion.id}`}
+                    >
+                        <h3>{champion.name} <span>from {champion.title}</span></h3>
+                        <p>{champion.desc}</p>
+                    </div>
+                </div>
             </div>
         </section>
     );

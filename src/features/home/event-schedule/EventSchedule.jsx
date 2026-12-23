@@ -1,70 +1,76 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { formatDuration, getSchedule } from '../../../data/events';
 import './EventSchedule.css';
 
-const EventSchedule = () => {
-    const events = [
-        {
-            id: 1,
-            title: "NEON NIGHTS: RAID EVENT",
-            date: "LIVE NOW",
-            description: "Double XP and exclusive loot drops in the Neon District.",
-            status: "live",
-            time: "ENDS IN 24H"
-        },
-        {
-            id: 2,
-            title: "GLOBAL TOURNAMENT QUALIFIERS",
-            date: "JAN 24",
-            description: "Register your squad for the ultimate competitive showdown.",
-            status: "upcoming",
-            time: "18:00 UTC"
-        },
-        {
-            id: 3,
-            title: "SERVER MAINTENANCE v2.4",
-            date: "JAN 28",
-            description: "System upgrades and sector expansion.",
-            status: "upcoming",
-            time: "06:00 UTC"
-        },
-        {
-            id: 4,
-            title: "SEASON 4: THE UPRISING",
-            date: "FEB 10",
-            description: "New maps, new weapons, and a new threat emerges.",
-            status: "upcoming",
-            time: "COMING SOON"
-        }
-    ];
+const REFRESH_MS = 15_000;
+
+const formatDay = (date, timeZone) => date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone });
+const formatYear = (date, timeZone) => date.toLocaleDateString('en-US', { year: 'numeric', timeZone });
+const formatTime = (date) =>
+    date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+
+const getStatusText = ({ status, start, end, timeTBA }, now) => {
+    if (status === 'live') return `Ends in ${formatDuration(Date.parse(end) - now)}`;
+    if (status === 'out') return 'Out now';
+    if (status === 'ended') return 'Ended';
+    // Without a start time, only the date is certain
+    return timeTBA ? 'Start time to be announced' : `Starts in ${formatDuration(Date.parse(start) - now)}`;
+};
+
+const EventRow = ({ event, now }) => {
+    const { status, title, description, action, timeTBA } = event;
+    const start = new Date(event.start);
+    // A date without a time must not shift to the day before in western time zones
+    const timeZone = timeTBA ? 'UTC' : undefined;
 
     return (
-        <section className="event-schedule-section">
-            <div className="event-schedule-container">
-                <header className="event-schedule-header">
-                    <h2 className="event-schedule-title">EVENT TIMELINE</h2>
-                    <div className="event-schedule-subtitle">UPCOMING OPERATIONS & DROPS</div>
+        <li className={`event event--${status}`}>
+            <time className="event-date" dateTime={timeTBA ? event.start.slice(0, 10) : event.start}>
+                {status === 'live' ? 'Live now' : formatDay(start, timeZone)}
+                {status !== 'live' && <> <span>{formatYear(start, timeZone)}</span></>}
+            </time>
+
+            <div className="event-info">
+                <h3>{title}</h3>
+                <p>{description}</p>
+                {action && status !== 'ended' && (
+                    <Link className="event-action" to={action.to}>{action.label}</Link>
+                )}
+            </div>
+
+            <p className="event-status">
+                {getStatusText(event, now)}
+                {status === 'upcoming' && !timeTBA && <span>{formatTime(start)}</span>}
+                {status === 'live' && (
+                    <span>{formatDay(new Date(event.end))}, {formatTime(new Date(event.end))}</span>
+                )}
+            </p>
+        </li>
+    );
+};
+
+const EventSchedule = () => {
+    const [now, setNow] = useState(() => Date.now());
+
+    useEffect(() => {
+        const timer = setInterval(() => setNow(Date.now()), REFRESH_MS);
+        return () => clearInterval(timer);
+    }, []);
+
+    return (
+        <section className="events" id="events" aria-labelledby="events-title">
+            <div className="events-inner">
+                <header className="events-header">
+                    <h2 id="events-title">Event timeline</h2>
+                    <p>Times are shown in your time zone.</p>
                 </header>
 
-                <div className="events-list">
-                    {events.map((event) => (
-                        <div key={event.id} className={`event-card ${event.status}`}>
-                            <div className="event-date-box">
-                                <span className="event-date-val">{event.date}</span>
-                            </div>
-
-                            <div className="event-info">
-                                <h3 className="event-title">{event.title}</h3>
-                                <p className="event-desc">{event.description}</p>
-                            </div>
-
-                            <div className="event-status-box">
-                                <span className="event-time">{event.time}</span>
-                                <span className={`status-badge ${event.status}`}>
-                                    {event.status === 'live' ? '● LIVE' : event.status}
-                                </span>
-                            </div>
-                        </div>
+                <ol className="events-list">
+                    {getSchedule(now).map(event => (
+                        <EventRow key={event.id} event={event} now={now} />
                     ))}
-                </div>
+                </ol>
             </div>
         </section>
     );
