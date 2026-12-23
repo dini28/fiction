@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="216 160 900 900">
+  <!-- logo-ribbon.svg with fewer folds and brighter colours, for sizes under about 32px -->
+  <defs>
+    <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="500" y1="0" x2="1080" y2="0">
+      <stop offset="0" stop-color="#d0160e"/><stop offset=".55" stop-color="#f8400f"/><stop offset="1" stop-color="#ff9636"/>
+    </linearGradient>
+    <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="440" y1="380" x2="300" y2="1000">
+      <stop offset="0" stop-color="#a80a08"/><stop offset=".4" stop-color="#ff5a1c"/><stop offset="1" stop-color="#dc1e0c"/>
+    </linearGradient>
+    <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="490" y1="600" x2="270" y2="980">
+      <stop offset="0" stop-color="#8e0610"/><stop offset=".5" stop-color="#d8141a"/><stop offset="1" stop-color="#ffa040"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#base)" d="M229 1016 460 560H510L478 815C475 842 462 860 440 874Z"/>
+  <path fill="url(#bar)" d="M480 606 640 490C668 470 696 458 730 458H1024L936 556C912 584 890 606 850 606Z"/>
+  <path fill="url(#stem)" d="M229 1016 330 535C346 465 396 412 445 380 478 360 510 354 545 354H596L518 484 466 580Z"/>
+  <path fill="url(#bar)" d="M445 380C510 334 575 290 640 254 700 222 755 210 830 208L1103 212 1003 322C980 347 965 358 935 358H545C510 358 478 366 445 380Z"/>
+  <path fill="#fa3a50" d="M329 540 358 400C372 330 396 285 438 250 475 219 512 204 560 204L830 208C755 210 700 222 640 254 575 290 510 334 445 380 396 412 344 465 329 540Z"/>
+</svg>

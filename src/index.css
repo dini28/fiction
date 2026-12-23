@@ -9,7 +9,7 @@
     --color-dark-surface: #1a1a2e;
 
     --color-text-white: #ffffff;
-    --color-text-gray: #8f9193;
+    --color-text-gray: #b0b3b8;
     --color-text-dark: #1a1a2e;
 
     --font-primary: 'Turret Road', sans-serif;
@@ -56,6 +56,18 @@ button {
     text-decoration: none;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .lenis.lenis-smooth {
     height: auto;
 }
@@ -70,4 +82,17 @@ button {
 
 .lenis.lenis-scrolling iframe {
     pointer-events: none;
+}
+
+/* Section links stop below the 76px sticky header */
+html {
+    scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
