@@ -1,0 +1,298 @@
+.universe {
+    --universe-gap: 2rem;
+    padding-bottom: 3rem;
+    color: #ece8e1;
+}
+
+.universe-title {
+    margin-bottom: 2rem;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+/* Three equal columns: playable games fill two, upcoming games the third */
+.universe-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--universe-gap);
+}
+
+.universe-group--live {
+    grid-column: span 2;
+}
+
+.universe-group h3 {
+    margin-bottom: 1rem;
+    font-size: 1.375rem;
+    font-weight: 800;
+}
+
+.universe-group ul {
+    display: grid;
+    gap: 2.25rem var(--universe-gap);
+    list-style: none;
+}
+
+.universe-group--live ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --- Game tile --- */
+.game-tile {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+
+.game-tile > span {
+    display: block;
+}
+
+.game-tile-media {
+    aspect-ratio: 16 / 10;
+    margin-bottom: 0.9rem;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.4rem) 100%, 0 100%);
+}
+
+.game-tile-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-tile:hover .game-tile-media img {
+    transform: scale(1.05);
+}
+
+.game-tile-name {
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.game-tile:hover .game-tile-name {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.16em;
+}
+
+.game-tile-detail {
+    margin-top: 0.2rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.game-tile-platforms {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #c3c6ca;
+}
+
+.game-tile:focus-visible,
+.game-dialog-link:focus-visible,
+.game-dialog-close:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 6px;
+}
+
+/* --- Details panel --- */
+.game-dialog {
+    width: min(540px, 100vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #000;
+    color: #ece8e1;
+    /* The page hides the system cursor, and the custom one can't draw above a modal */
+    cursor: auto;
+}
+
+.game-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.game-dialog[open] {
+    animation: game-dialog-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes game-dialog-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+.game-dialog-panel {
+    position: relative;
+    min-height: 100%;
+}
+
+.game-dialog-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #ece8e1;
+    background: #000;
+    color: #ece8e1;
+    font-size: 1.25rem;
+}
+
+.game-dialog-close:hover {
+    background: #ece8e1;
+    color: #000;
+}
+
+.game-dialog-art {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.9rem), 0 100%);
+}
+
+.game-dialog-body {
+    padding: 1.25rem clamp(1.25rem, 5vw, 2.25rem) 2.5rem;
+}
+
+.game-dialog-body h2 {
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+}
+
+.game-dialog-desc {
+    margin-top: 0.9rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.game-dialog-facts {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+}
+
+.game-dialog-facts div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+}
+
+.game-dialog-facts dt {
+    font-weight: 500;
+    color: #c3c6ca;
+}
+
+.game-dialog-facts dd {
+    font-weight: 700;
+}
+
+.game-dialog-champion {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.game-dialog-champion img {
+    width: 100%;
+    height: 100%;
+    min-height: 9rem;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+}
+
+.game-dialog-champion h3 {
+    font-size: 1.375rem;
+    font-weight: 800;
+}
+
+.game-dialog-champion p {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.game-dialog-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    margin-top: 2rem;
+    padding: 0 1.75rem;
+    background: var(--color-primary);
+    color: #000;
+    font-size: 1.0625rem;
+    font-weight: 800;
+}
+
+.game-dialog-link:hover {
+    background: #ece8e1;
+}
+
+@media (max-width: 900px) {
+    .universe-groups {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem;
+    }
+
+    .universe-group--live {
+        grid-column: auto;
+    }
+
+    .universe-group--soon ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .universe {
+        --universe-gap: 1rem;
+    }
+
+    .game-tile-media {
+        aspect-ratio: 1;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+    }
+
+    .game-tile-name {
+        font-size: 1.25rem;
+    }
+
+    .game-tile-detail {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-dialog[open] {
+        animation: none;
+    }
+
+    .game-tile:hover .game-tile-media img {
+        transform: none;
+    }
+}

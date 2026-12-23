@@ -1,46 +1,45 @@
-import React, { useState } from 'react';
-import PageHero from '../../../components/ui/PageHero/PageHero';
-import SectionStart from '../../../components/ui/SectionStart';
-import NewsMasonry from './components/NewsMasonry';
-import NewsModal from './components/NewsModal';
-import NewsHero from '../../../assets/images/backgrounds/NewsHero.jpg';
-import { newsItems } from '../../../data/newsData';
+import { Link } from 'react-router-dom';
+import NewsCard from '../components/NewsCard';
+import { featuredArticle, formatNewsDate, newsArticles } from '../../../data/newsData';
 import './NewsFeed.css';
 
+const otherArticles = newsArticles.filter((article) => article.slug !== featuredArticle.slug);
+
 const NewsFeed = () => {
-    // State to track which news item is selected for the modal
-    const [selectedNews, setSelectedNews] = useState(null);
-
-    // Handler to open modal
-    const handleNewsClick = (newsItem) => {
-        setSelectedNews(newsItem);
-    };
-
-    // Handler to close modal
-    const handleCloseModal = () => {
-        setSelectedNews(null);
-    };
+    const { slug, title, subtitle, description, category, publishedAt, image, imageAlt } = featuredArticle;
 
     return (
-        <div className="news-feed-container">
-            <PageHero
-                title="TRANSMISSIONS"
-                subtitle="NEWS & UPDATES"
-                description="Stay connected to the pulse of the network. Operational updates, esports intel, and developer logs."
-                backgroundImage={NewsHero}
-                alignment="center"
-            />
-            <div className="news-feed-content">
-                <SectionStart title="LATEST LOGS" subtitle="ARCHIVES" />
-                <NewsMasonry items={newsItems} onNewsClick={handleNewsClick} />
-            </div>
-            {/* Modal Popup */}
-            <NewsModal news={selectedNews} onClose={handleCloseModal} />
+        <>
+            <section className="news-top" aria-labelledby="news-title">
+                <h1 id="news-title">News</h1>
+                <Link to={`/news/${slug}`} className="news-lead">
+                    <span className="news-lead-media">
+                        <img src={image} alt={imageAlt ?? ''} fetchPriority="high" />
+                    </span>
+                    <div className="news-lead-body">
+                        <p className="news-lead-meta">
+                            <span>{category}</span>
+                            <time dateTime={publishedAt}>{formatNewsDate(publishedAt)}</time>
+                        </p>
+                        <h2>{title}</h2>
+                        {subtitle && <p className="news-lead-subtitle">{subtitle}</p>}
+                        <p className="news-lead-desc">{description}</p>
+                        <span className="news-lead-button">Read the story</span>
+                    </div>
+                </Link>
+            </section>
 
-            <div className="feed-pagination">
-                <button className="load-more-btn">DECRYPT OLDER LOGS</button>
-            </div>
-        </div>
+            <section className="news-more" aria-labelledby="news-more-title">
+                <h2 id="news-more-title">More stories</h2>
+                <ul className="news-cards">
+                    {otherArticles.map((article) => (
+                        <li key={article.slug}>
+                            <NewsCard article={article} />
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </>
     );
 };
 

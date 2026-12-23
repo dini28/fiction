@@ -1,201 +1,37 @@
-import { useRef, useMemo } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Link } from 'react-router-dom';
 import './NewsHomeSection.css';
-import { newsData, gamesData } from '../../../data/gamingNewsData';
+import './Headlines.css';
+import { newsArticles, featuredArticle } from '../../../data/newsData';
 import FeaturedNews from '../components/FeaturedNews';
 import NewsItem from '../components/NewsItem';
-import GameCard from '../../games/components/GameCard';
-import SectionStart from '../../../components/ui/SectionStart';
+import Universe from '../../games/Universe';
 
-const NewsHomeSection = () => {
-    const containerRef = useRef();
-    const newsGridRef = useRef();
-    const liveGamesRef = useRef();
-    const futureGamesRef = useRef();
+const sidebarArticles = newsArticles
+    .filter(article => article.slug !== featuredArticle.slug && article.image)
+    .slice(0, 3);
 
-    // Memoize combined games array
-    const featuredGames = useMemo(() =>
-        [...gamesData.mainGames, ...gamesData.midGames],
-        []
-    );
+const NewsHomeSection = () => (
+    <div className="gaming-news-wrapper">
+        <div className="container">
+            <section className="headlines" aria-labelledby="news-heading">
+                <header className="headlines-header">
+                    <h2 id="news-heading" className="headlines-title">Headlines</h2>
+                    <Link to="/news" className="headlines-all">All news</Link>
+                </header>
 
-    useGSAP(() => {
-        // Check for reduced motion preference
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (prefersReducedMotion) return; // Skip animations if user prefers reduced motion
-
-        // News Grid Animation
-        if (newsGridRef.current) {
-            const newsItems = gsap.utils.toArray('.news-grid > *');
-
-            if (newsItems.length > 0) {
-                gsap.fromTo(newsItems,
-                    { y: 30, opacity: 0 },
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.8,
-                        stagger: 0.15,
-                        ease: "power3.out",
-                        scrollTrigger: {
-                            trigger: newsGridRef.current,
-                            start: "top 80%",
-                            once: true,
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            }
-        }
-
-        // Live Games Animation
-        if (liveGamesRef.current) {
-            const liveWrappers = liveGamesRef.current.querySelectorAll('.game-card-wrapper');
-
-            if (liveWrappers.length > 0) {
-                gsap.fromTo(liveWrappers,
-                    { y: 50, autoAlpha: 0 },
-                    {
-                        y: 0,
-                        autoAlpha: 1,
-                        duration: 0.6,
-                        stagger: {
-                            amount: 0.4,
-                            from: "start"
-                        },
-                        ease: "power3.out",
-                        scrollTrigger: {
-                            trigger: liveGamesRef.current,
-                            start: "top 90%", // Trigger slightly earlier
-                            once: true
-                        }
-                    }
-                );
-            }
-        }
-
-        // Future Games Animation
-        if (futureGamesRef.current) {
-            const futureWrappers = futureGamesRef.current.querySelectorAll('.game-card-wrapper');
-
-            if (futureWrappers.length > 0) {
-                gsap.fromTo(futureWrappers,
-                    { y: 50, autoAlpha: 0 },
-                    {
-                        y: 0,
-                        autoAlpha: 1,
-                        duration: 0.6,
-                        stagger: {
-                            amount: 0.4,
-                            from: "start"
-                        },
-                        ease: "power3.out",
-                        scrollTrigger: {
-                            trigger: futureGamesRef.current,
-                            start: "top 90%", // Trigger slightly earlier
-                            once: true
-                        }
-                    }
-                );
-            }
-        }
-
-    }, { scope: containerRef, dependencies: [] });
-
-    const handleSeeMore = () => {
-        console.log('See more clicked');
-        // Add your navigation logic here
-    };
-
-    // Data validation
-    if (!newsData || !gamesData) {
-        return (
-            <div className="gaming-news-wrapper">
-                <div className="container">
-                    <p style={{ color: '#fff', textAlign: 'center', padding: '4rem 0' }}>
-                        Loading content...
-                    </p>
+                <div className="headlines-grid">
+                    <FeaturedNews article={featuredArticle} />
+                    <ul className="headlines-list">
+                        {sidebarArticles.map((article) => (
+                            <NewsItem key={article.slug} article={article} />
+                        ))}
+                    </ul>
                 </div>
-            </div>
-        );
-    }
+            </section>
 
-    return (
-        <div className="gaming-news-wrapper" ref={containerRef}>
-            <div className="container">
-                {/* News Section */}
-                <section className="news-section" aria-labelledby="news-heading">
-                    <SectionStart
-                        id="news-heading"
-                        title="HEADLINES"
-                        subtitle="LATEST UPDATES"
-                        withButton={true}
-                        buttonLabel="See More"
-                        onClick={handleSeeMore}
-                    />
-
-                    <div className="news-grid" ref={newsGridRef}>
-                        {newsData.featured && (
-                            <FeaturedNews news={newsData.featured} />
-                        )}
-                        <div className="news-sidebar" role="list">
-                            {newsData.sidebar?.map((news) => (
-                                <NewsItem key={news.id} news={news} />
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* Games Section */}
-                <section className="games-section" aria-labelledby="games-heading">
-                    <SectionStart
-                        id="games-heading"
-                        title="UNIVERSE"
-                        subtitle="EXPLORE OUR GAMES"
-                    />
-
-                    <div className="games-category-label" role="heading" aria-level="3">
-                        LIVE & PLAYABLE
-                    </div>
-
-                    <div
-                        className="all-games-grid"
-                        ref={liveGamesRef}
-                        role="list"
-                        aria-label="Live and playable games"
-                    >
-                        {featuredGames.map((game) => (
-                            <div key={game.id} className="game-card-wrapper">
-                                <GameCard game={game} />
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="games-spacer" aria-hidden="true"></div>
-
-                    <div className="games-category-label future" role="heading" aria-level="3">
-                        FUTURE PROJECTS
-                    </div>
-
-                    <div
-                        className="all-games-grid future-grid"
-                        ref={futureGamesRef}
-                        role="list"
-                        aria-label="Upcoming games"
-                    >
-                        {gamesData.comingSoon?.map((game) => (
-                            <div key={game.id} className="game-card-wrapper">
-                                <GameCard game={game} />
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            </div>
+            <Universe />
         </div>
-    );
-};
+    </div>
+);
 
 export default NewsHomeSection;

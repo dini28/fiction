@@ -1,99 +1,70 @@
-import image from '../assets/images/image.png'
-import GamingShift from '../assets/images/games/GravityShift.webp'
+import GravityShift from '../assets/images/games/GravityShift.webp'
 import AbstractStrategy from '../assets/images/games/AbstractStrategy.webp'
-import WarZone from '../assets/images/games/WarZone.png'
-import ShadowSector from '../assets/images/games/ShadowSector.png'
+import WarZone from '../assets/images/games/WarZone.webp'
+import ShadowSector from '../assets/images/games/ShadowSector.webp'
 import Obsidian from '../assets/images/games/Obsidian.webp'
 import StarTactics from '../assets/images/games/StarTactics.webp'
 
-import agent from '../assets/images/agent.jpg'
-import news_1 from '../assets/images/news/news_1.png'
-import news_2 from '../assets/images/news/news_2.jpg'
-
-export const newsData = {
-    featured: {
-        id: 'featured-ironfall',
-        image: image,
-        title: 'Operation: Ironfall',
-        subtitle: 'Cinematic Gameplay Reveal',
-    },
-    sidebar: [
-        {
-            id: 'news-1',
-            title: 'CLAIM THE CROWN | Ascension League',
-            image: news_1,
-            alt: 'Ascension League Arena'
-        },
-        {
-            id: 'news-2',
-            title: 'LEAVE NO TRACE || Phantom Unit Trailer',
-            image: news_2,
-            alt: 'Sci-Fi Operative'
-        },
-        {
-            id: 'news-3',
-            title: 'Final Signal — Road to Obsidian City',
-            image: agent,
-            alt: 'Futuristic Arena'
-        }
-    ]
-};
-
+// `championId` points at an entry in characters.js.
+// `hasCollectibles` means the Armory sells figures or editions for the game.
 export const gamesData = {
-    mainGames: [
+    live: [
         {
-            id: 'nebula-1',
+            id: 'obsidian-edge',
             name: 'Obsidian Edge',
             image: Obsidian,
-            platforms: ['desktop', 'mobile-alt'],
-            size: 'default',
-            genre: 'Dark Action RPG'
-        }
-    ],
-    midGames: [
+            platforms: ['PC', 'Mobile'],
+            genre: 'Dark action RPG',
+            description: 'Dark action RPG in a crumbling kingdom.',
+            championId: 2,
+            hasCollectibles: true
+        },
         {
-            id: 'nebula-2',
-            name: 'Star\nTactics',
+            id: 'star-tactics',
+            name: 'Star Tactics',
             image: StarTactics,
-            platforms: ['desktop', 'apple'],
-            size: 'small',
-            genre: 'Turn-based Strategy'
+            platforms: ['PC', 'Apple'],
+            genre: 'Turn-based strategy',
+            description: 'Turn-based strategy across the stars.',
+            championId: 1,
+            hasCollectibles: true
         },
         {
-            id: 'nebula-3',
-            name: 'Gravity\nShift',
-            image: GamingShift,
-            platforms: ['mobile-alt'],
-            size: 'small',
-            genre: 'Puzzle Platformer'
+            id: 'gravity-shift',
+            name: 'Gravity Shift',
+            image: GravityShift,
+            platforms: ['Mobile'],
+            genre: 'Puzzle platformer',
+            description: 'Puzzle platformer with shifting physics.',
+            championId: 3,
+            hasCollectibles: true
         },
         {
-            id: 'nebula-4',
-            name: 'Abstract\nStrategy',
+            id: 'abstract-strategy',
+            name: 'Abstract Strategy',
             image: AbstractStrategy,
-            platforms: ['desktop', 'apple', 'mobile-alt'],
-            size: 'small',
-            genre: 'Battle Royale'
+            platforms: ['PC', 'Apple', 'Mobile'],
+            genre: 'Battle royale',
+            description: 'Fast battle-royale tactics.'
         }
     ],
     comingSoon: [
         {
-            id: 'nebula-5',
-            name: '',
+            id: 'war-zone',
+            name: 'War Zone',
             image: WarZone,
-            platforms: ['desktop', 'playstation', 'xbox'],
-            size: 'default',
-            comingSoon: true,
+            platforms: ['PC', 'PlayStation', 'Xbox'],
+            description: 'War Zone is still in development.',
             releaseDate: 'Q4 2026'
         },
         {
-            id: 'nebula-6',
-            name: '',
+            id: 'shadow-sector',
+            name: 'Shadow Sector',
             image: ShadowSector,
-            platforms: ['desktop'],
-            size: 'small',
-            comingSoon: true,
-            releaseDate: 'TBA'
+            platforms: ['PC'],
+            description: 'Shadow Sector is still in development.',
+            championId: 4,
+            releaseDate: 'To be announced'
         }
     ]
 };

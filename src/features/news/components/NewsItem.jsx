@@ -1,13 +1,22 @@
-const NewsItem = ({ news }) => {
-    const { title, image, alt } = news;
+import { Link } from 'react-router-dom';
+import NewsMeta from './NewsMeta';
+
+const NewsItem = ({ article }) => {
+    const { slug, title, description, image, imageAlt, category, publishedAt } = article;
 
     return (
-        <article className="news-item" role="article">
-            <div className="news-item-content">
-                <h3>{title}</h3>
-            </div>
-            <img src={image} alt={alt} loading="lazy" />
-        </article>
+        <li>
+            <Link to={`/news/${slug}`} className="headline-item">
+                <span className="headline-item-media">
+                    <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />
+                </span>
+                <div className="headline-item-body">
+                    <NewsMeta category={category} publishedAt={publishedAt} />
+                    <h3 className="headline-item-title">{title}</h3>
+                    <p className="headline-item-desc">{description}</p>
+                </div>
+            </Link>
+        </li>
     );
 };
 

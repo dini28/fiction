@@ -1,0 +1,95 @@
+/* Takes its text colour from the section it sits in */
+.news-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem 2.5rem;
+}
+
+.news-card {
+    display: block;
+    color: inherit;
+}
+
+.news-card-media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    background: #000;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.75rem) 100%, 0 100%);
+}
+
+.news-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.news-card-media--contain img {
+    object-fit: contain;
+    object-position: 50% 50%;
+}
+
+.news-card:hover img {
+    transform: scale(1.04);
+}
+
+.news-card:hover .news-card-media--contain img {
+    transform: none;
+}
+
+.news-card h3 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.news-card:hover h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.16em;
+}
+
+.news-card p {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.news-card .news-card-meta {
+    display: flex;
+    gap: 1rem;
+    font-weight: 800;
+}
+
+.news-card:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 6px;
+}
+
+@media (max-width: 1000px) {
+    .news-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .news-cards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .news-card:hover img {
+        transform: none;
+    }
+}

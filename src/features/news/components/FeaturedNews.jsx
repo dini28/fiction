@@ -1,17 +1,21 @@
-const FeaturedNews = ({ news }) => {
-    const { image, title, subtitle } = news;
+import { Link } from 'react-router-dom';
+import NewsMeta from './NewsMeta';
+
+const FeaturedNews = ({ article }) => {
+    const { slug, image, imageAlt, title, subtitle, description, category, publishedAt } = article;
 
     return (
-        <article className="featured-news" role="article" aria-label="Featured news">
-            <img src={image} alt={title} loading="lazy" />
-            <div className="featured-content">
-                <h2>
-                    {title}
-                    <br />
-                    {subtitle}
-                </h2>
+        <Link to={`/news/${slug}`} className="headline-lead">
+            <span className="headline-lead-media">
+                <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />
+            </span>
+            <div className="headline-lead-body">
+                <NewsMeta category={category} publishedAt={publishedAt} />
+                <h3 className="headline-lead-title">{title}</h3>
+                {subtitle && <p className="headline-lead-subtitle">{subtitle}</p>}
+                <p className="headline-lead-desc">{description}</p>
             </div>
-        </article>
+        </Link>
     );
 };
 
