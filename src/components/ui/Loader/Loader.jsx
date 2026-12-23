@@ -1,58 +1,44 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-import loaderJson from '../../../assets/images/animation.json';
+import { useEffect, useRef, useState } from 'react';
+// Inlined so the logo is there from the first frame
+import logo from '../../../assets/branding/logo-ribbon.svg?inline';
 import './Loader.css';
 
+const MIN_TIME = 600; // Long enough not to flash on a fast connection
+const MAX_TIME = 3000; // A slow image or video never holds the page back
+const FADE_TIME = 300; // Matches the transition in Loader.css
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const pageReady = () => Promise.all([
+    document.fonts.ready,
+    document.readyState === 'complete'
+        || new Promise((resolve) => window.addEventListener('load', resolve, { once: true })),
+]);
+
 const Loader = ({ onComplete }) => {
-    const loaderRef = useRef(null);
-    const contentRef = useRef(null);
-    const bgRef = useRef(null);
+    const [isLeaving, setIsLeaving] = useState(false);
+    const onCompleteRef = useRef(onComplete);
 
-    useGSAP(() => {
-        const tl = gsap.timeline({
-            delay: 2.0,
-            onComplete: () => {
-                if (onComplete) onComplete();
-            }
-        });
+    useEffect(() => {
+        let isCancelled = false;
 
-        tl.to(contentRef.current, {
-            opacity: 0,
-            scale: 0.8,
-            duration: 0.8,
-            ease: "power4.inOut"
-        });
+        const run = async () => {
+            await Promise.all([wait(MIN_TIME), Promise.race([pageReady(), wait(MAX_TIME)])]);
+            if (isCancelled) return;
+            setIsLeaving(true);
+            await wait(FADE_TIME);
+            if (!isCancelled) onCompleteRef.current?.();
+        };
 
-        tl.to(bgRef.current, {
-            yPercent: -100,
-            duration: 1.2,
-            ease: "power4.inOut"
-        });
-
-        tl.set(loaderRef.current, {
-            display: 'none'
-        });
-
-    }, { scope: loaderRef });
+        run();
+        return () => { isCancelled = true; };
+    }, []);
 
     return (
-        <div ref={loaderRef} className="loader-container">
-            <div ref={bgRef} className="loader-bg">
-                <div ref={contentRef} className="loader-content">
-                    <div className="lottie-wrapper">
-                        <DotLottieReact
-                            data={loaderJson}
-                            loop
-                            autoplay
-                        />
-                    </div>
-                    <div className="loader-text-minimal">
-                        INITIALIZING SYSTEM
-                    </div>
-                </div>
-            </div>
+        <div className={`loader ${isLeaving ? 'is-leaving' : ''}`} role="status">
+            <span className="visually-hidden">Loading Fiction</span>
+            <img src={logo} alt="" width="120" height="120" />
+            <div className="loader-bar" />
         </div>
     );
 };
