@@ -1,54 +1,16 @@
-import { faGlobe, faChartLine, faHeartPulse, faGamepad, faFileShield, faUserAstronaut, faMicrochip, faCrown } from '@fortawesome/free-solid-svg-icons';
-
 const CareersData = {
     benefits: [
-        {
-            icon: faGlobe,
-            title: "Global Freedom",
-            desc: "Work from anywhere. We value output, not desk time."
-        },
-        {
-            icon: faChartLine,
-            title: "Uncapped Growth",
-            desc: "Profit sharing and equity for every full-time operative."
-        },
-        {
-            icon: faHeartPulse,
-            title: "Health Protocol",
-            desc: "Comprehensive coverage for you and your dependents."
-        },
-        {
-            icon: faGamepad,
-            title: "Level Up",
-            desc: "$5k annual stipend for hardware, games, and learning."
-        }
+        { title: 'Work from anywhere', desc: 'We value output, not desk time.' },
+        { title: 'Profit sharing and equity', desc: 'Every full-time employee owns a part of what we build.' },
+        { title: 'Full health cover', desc: 'Comprehensive coverage for you and your dependents.' },
+        { title: '$5k a year to level up', desc: 'Spend it on hardware, games, and learning.' }
     ],
 
     process: [
-        {
-            step: "01",
-            icon: faFileShield,
-            title: "Intel Scan",
-            desc: "Application review"
-        },
-        {
-            step: "02",
-            icon: faUserAstronaut,
-            title: "Sync",
-            desc: "Initial culture interview"
-        },
-        {
-            step: "03",
-            icon: faMicrochip,
-            title: "Ops Check",
-            desc: "Technical skill assessment"
-        },
-        {
-            step: "04",
-            icon: faCrown,
-            title: "Final Boss",
-            desc: "Founders interview"
-        }
+        { title: 'Application review', desc: 'We read what you send us.' },
+        { title: 'First interview', desc: 'A conversation about how you like to work.' },
+        { title: 'Skills assessment', desc: 'A technical look at your craft.' },
+        { title: 'Founders interview', desc: 'The final step, with the people who started Fiction.' }
     ],
 
     careerOpportunities: [
@@ -99,7 +61,7 @@ const CareersData = {
             loc: "Remote",
             type: "Contract",
             status: null,
-            description: "We need a voice for our operatives. As Community Manager, you will be the bridge between the development team and our player base, managing communication channels and fostering a healthy community.",
+            description: "We need a voice for our players. As Community Manager, you will be the bridge between the development team and our player base, managing communication channels and fostering a healthy community.",
             requirements: [
                 "3+ years experience in community management for gaming",
                 "Excellent written communication skills",
