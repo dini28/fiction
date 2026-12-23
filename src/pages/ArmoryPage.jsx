@@ -1,8 +1,14 @@
 import Armory from '../features/armory/Armory';
+import usePageTitle from '../hooks/usePageTitle';
 
 const ArmoryPage = () => {
-    return <Armory />;
+    usePageTitle('Armory');
+
+    return (
+        <main className="page-wrapper armory-page">
+            <Armory />
+        </main>
+    );
 };
 
 export default ArmoryPage;
-

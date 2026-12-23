@@ -1,20 +1,20 @@
-import Mouse from '../../../assets/images/Armory/Mouse.png';
-import RainJacket from '../../../assets/images/Armory/RainJacket.png';
-import Jacket from '../../../assets/images/Armory/Jacket.png';
-import BomberJacket from '../../../assets/images/Armory/BomberJacket.png';
-import Hoddie from '../../../assets/images/Armory/Hoddie.png';
-import Keyboard from '../../../assets/images/Armory/Keyboard.png';
-import Pants from '../../../assets/images/Armory/Pants.png';
-import Chair from '../../../assets/images/Armory/Chair.png';
-import Pendant from '../../../assets/images/Armory/Pendant.png';
-import Hat from '../../../assets/images/Armory/Hat.png';
-import Beanie from '../../../assets/images/Armory/Beanie.png'
-import City from '../../../assets/images/Armory/City.png'
-import Poster from '../../../assets/images/Armory/Poster.png'
-import model_1 from '../../../assets/images/Armory/model_1.png'
-import model_2 from '../../../assets/images/Armory/model_2.png'
-import model_3 from '../../../assets/images/Armory/model_3.png'
-import collector_edition from '../../../assets/images/Armory/collector_edition.png'
+import Mouse from '../../../assets/images/Armory/Mouse.webp';
+import RainJacket from '../../../assets/images/Armory/RainJacket.webp';
+import Jacket from '../../../assets/images/Armory/Jacket.webp';
+import BomberJacket from '../../../assets/images/Armory/BomberJacket.webp';
+import Hoddie from '../../../assets/images/Armory/Hoddie.webp';
+import Keyboard from '../../../assets/images/Armory/Keyboard.webp';
+import Pants from '../../../assets/images/Armory/Pants.webp';
+import Chair from '../../../assets/images/Armory/Chair.webp';
+import Pendant from '../../../assets/images/Armory/Pendant.webp';
+import Hat from '../../../assets/images/Armory/Hat.webp';
+import Beanie from '../../../assets/images/Armory/Beanie.webp'
+import City from '../../../assets/images/Armory/City.webp'
+import Poster from '../../../assets/images/Armory/Poster.webp'
+import model_1 from '../../../assets/images/Armory/model_1.webp'
+import model_2 from '../../../assets/images/Armory/model_2.webp'
+import model_3 from '../../../assets/images/Armory/model_3.webp'
+import collector_edition from '../../../assets/images/Armory/collector_edition.webp'
 import { FREE_SHIPPING_THRESHOLD } from '../../cart/cartPricing';
 
 export const rarityLabels = {
@@ -74,188 +74,189 @@ export const armoryData = {
         // APPAREL
         {
             id: 'a1',
-            name: "JACKET",
+            name: "Jacket",
             price: 149.99,
             category: 'apparel',
             subcategory: 'hoodies-jackets',
             rarity: 'legendary',
             image: Jacket,
-            stats: { material: "COTTON BLEND", warmth: "HIGH", style: "STRETCH" },
-            tag: "LIMITED"
+            stats: { Material: "Cotton blend", Warmth: "High", Style: "Stretch" },
+            tag: "Limited"
         },
         {
             id: 'a2',
-            name: "GAMER HOODIE",
+            name: "Gamer Hoodie",
             price: 89.99,
             category: 'apparel',
             subcategory: 'hoodies-jackets',
             rarity: 'rare',
             image: Hoddie,
-            stats: { material: "COTTON BLEND", fit: "OVERSIZED", warmth: "HIGH" }
+            stats: { Material: "Cotton blend", Fit: "Oversized", Warmth: "High" }
         },
         {
             id: 'a3',
-            name: "RAIN JACKET",
+            name: "Rain Jacket",
             price: 119.99,
             category: 'apparel',
             subcategory: 'hoodies-jackets',
             rarity: 'epic',
             image: RainJacket,
-            stats: { material: "POLYESTER", weight: "LIGHT", shell: "WATERPROOF" }
+            stats: { Material: "Polyester", Weight: "Light", Shell: "Waterproof" }
         },
         {
             id: 'a4',
-            name: "BOMBER JACKET",
+            name: "Bomber Jacket",
             price: 149.99,
             category: 'apparel',
             subcategory: 'hoodies-jackets',
             rarity: 'legendary',
             image: BomberJacket,
-            stats: { material: "NANO-FIBER", warmth: "HIGH", style: "STRETCH" },
-            tag: "LIMITED"
+            stats: { Material: "Nano-fiber", Warmth: "High", Style: "Stretch" },
+            tag: "Limited"
         },
         {
             id: 'a6',
-            name: "VOID PANTS",
+            name: "Void Pants",
             price: 64.99,
             category: 'apparel',
             subcategory: 'loungewear',
             rarity: 'common',
             image: Pants,
-            stats: { material: "SOFT-TOUCH", comfort: "MAX", style: "JOGGER" }
+            stats: { Material: "Soft-touch", Comfort: "Max", Style: "Jogger" }
         },
         {
             id: 'a5',
-            name: "GAMER BEANIE",
+            name: "Gamer Beanie",
             price: 29.99,
             category: 'apparel',
             subcategory: 'hats-beanies',
             rarity: 'common',
             image: Beanie,
-            stats: { warmth: "MID", size: "ONE-SIZE", logo: "EMBROIDERED" }
+            stats: { Warmth: "Mid", Size: "One size", Logo: "Embroidered" }
         },
         {
             id: 'a7',
-            name: "GAMER HAT",
+            name: "Gamer Hat",
             price: 29.99,
             category: 'apparel',
             subcategory: 'hats-beanies',
             rarity: 'common',
             image: Hat,
-            stats: { warmth: "MID", size: "ONE-SIZE", logo: "EMBROIDERED" }
+            stats: { Warmth: "Mid", Size: "One size", Logo: "Embroidered" }
         },
         {
             id: 'a8',
-            name: "GAMER PENDANT",
+            name: "Gamer Pendant",
             price: 119.99,
             category: 'apparel',
             subcategory: 'jewelry',
             rarity: 'epic',
             image: Pendant,
-            stats: { material: "STERLING SILVER", weight: "LIGHT", chain: "24 INCH" }
+            stats: { Material: "Sterling silver", Weight: "Light", Chain: "24 inch" }
         },
 
         // COLLECTIBLES
         {
             id: 'c1',
-            name: "STAR TACTICS: George",
+            name: "Star Tactics: George",
             price: 99.99,
             category: 'collectibles',
             subcategory: 'figures',
             rarity: 'legendary',
             image: model_1,
-            stats: { height: "12 INCH", articulation: "30 PTS", accessories: "8" },
-            tag: "LIMITED RUN"
+            stats: { Height: "12 inch", Articulation: "30 points", Accessories: "8" },
+            tag: "Limited run"
         },
         {
             id: 'c2',
-            name: "OBSIDIAN EDGE: Liam",
+            name: "Obsidian Edge: Liam",
             price: 99.99,
             category: 'collectibles',
             subcategory: 'figures',
             rarity: 'legendary',
             image: model_2,
-            stats: { height: "12 INCH", articulation: "30 PTS", accessories: "8" },
-            tag: "LIMITED RUN"
+            stats: { Height: "12 inch", Articulation: "30 points", Accessories: "8" },
+            tag: "Limited run"
         },
         {
             id: 'c3',
-            name: "GRAVITY SHIFT: Noah",
+            name: "Gravity Shift: Noah",
             price: 99.99,
             category: 'collectibles',
             subcategory: 'figures',
             rarity: 'legendary',
             image: model_3,
-            stats: { height: "12 INCH", articulation: "30 PTS", accessories: "8" },
-            tag: "LIMITED RUN"
+            stats: { Height: "12 inch", Articulation: "30 points", Accessories: "8" },
+            tag: "Limited run"
         },
         {
             id: 'c4',
-            name: "STAR TACTICS - COLLECTOR'S ED.",
+            name: "Star Tactics Collector's Edition",
             price: 699.99,
             category: 'collectibles',
             subcategory: 'collectors-editions',
             rarity: 'mythic',
             image: collector_edition,
-            stats: { content: "GAME + OST", extras: "STATUE", packaging: "STEELBOOK" },
-            tag: "NEW DROP",
+            stats: { Content: "Game + soundtrack", Extras: "Statue", Packaging: "Steelbook" },
+            tag: "New",
             featured: true,
             description: "The definitive Star Tactics box. A hand-painted 14-inch Vanguard dreadnought statue, the full game in a numbered steelbook, the original soundtrack, and a set of metal collector's pieces.",
+            note: "Limited to 2,500 numbered units. Ships within 5 business days.",
             includes: ["Hand-painted 14\" dreadnought statue", "Numbered steelbook edition", "Original soundtrack CD", "Metal keychain and fleet pin"]
         },
 
         // HARDWARE
         {
             id: 'h1',
-            name: "THRONE OMEGA CHAIR",
+            name: "Throne Omega Chair",
             price: 499.99,
             category: 'hardware',
             subcategory: 'gaming-chair',
             rarity: 'epic',
             image: Chair,
-            stats: { material: "PU LEATHER", recline: "180 DEG", support: "4D ARMRESTS" }
+            stats: { Material: "PU leather", Recline: "180°", Support: "4D armrests" }
         },
         {
             id: 'h2',
-            name: "MECHANIKA 60% KEYBOARD",
+            name: "Mechanika 60% Keyboard",
             price: 159.99,
             category: 'hardware',
             subcategory: 'keyboard',
             rarity: 'rare',
             image: Keyboard,
-            stats: { switches: "RED LINEAR", connection: "WIRELESS", rgb: "PER-KEY" }
+            stats: { Switches: "Red linear", Connection: "Wireless", RGB: "Per-key" }
         },
         {
             id: 'h3',
-            name: "PRECISION V4 MOUSE",
+            name: "Precision V4 Mouse",
             price: 79.99,
             category: 'hardware',
             subcategory: 'mouse',
             rarity: 'common',
             image: Mouse,
-            stats: { dpi: "20K", weight: "62G", buttons: "6 PROG" }
+            stats: { DPI: "20K", Weight: "62 g", Buttons: "6 programmable" }
         },
 
         // ART
         {
             id: 'ar1',
-            name: "NEON CITYSCAPE PRINT",
+            name: "Neon Cityscape Print",
             price: 45.00,
             category: 'art',
             subcategory: 'art-prints',
             rarity: 'common',
             image: City,
-            stats: { size: "24x36", paper: "ARCHIVAL", finish: "MATTE" }
+            stats: { Size: "24 × 36 in", Paper: "Archival", Finish: "Matte" }
         },
         {
             id: 'ar2',
-            name: "CYBER WARRIOR POSTER",
+            name: "Cyber Warrior Poster",
             price: 25.00,
             category: 'art',
             subcategory: 'posters',
             rarity: 'common',
             image: Poster,
-            stats: { size: "18x24", paper: "GLOSS", series: "WAVE 1" }
+            stats: { Size: "18 × 24 in", Paper: "Gloss", Series: "Wave 1" }
         }
     ]
 };

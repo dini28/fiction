@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useCart } from '../../context/useCart';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTimes, faCheckCircle, faLock, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faTimes, faLock } from '@fortawesome/free-solid-svg-icons';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { formatPrice } from '../../utils/formatPrice';
@@ -79,7 +79,6 @@ const createOrderId = () => `FG-${Math.random().toString(36).slice(2, 10).toUppe
 const CheckoutOverlay = () => {
     const {
         cart,
-        cartCount,
         cartSubtotal,
         shippingCost,
         cartTotal,
@@ -107,8 +106,8 @@ const CheckoutOverlay = () => {
             gsap.set(overlayRef.current, { display: "flex" });
             gsap.to(overlayRef.current, { opacity: 1, duration: 0.3, pointerEvents: "auto" });
             gsap.fromTo(modalRef.current,
-                { y: 50, opacity: 0, scale: 0.9 },
-                { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.2)" }
+                { y: 32, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }
             );
         } else {
             gsap.to(overlayRef.current, {
@@ -129,6 +128,16 @@ const CheckoutOverlay = () => {
         if (!isCheckoutOpen) return;
         modalRef.current?.querySelector('input, .action-btn')?.focus({ preventScroll: true });
     }, [isCheckoutOpen, step]);
+
+    // Keep Tab inside the open checkout
+    const handleTab = (e) => {
+        if (e.key !== 'Tab') return;
+        const controls = modalRef.current.querySelectorAll('button:not(:disabled), input:not(:disabled)');
+        const edge = e.shiftKey ? controls[0] : controls[controls.length - 1];
+        if (document.activeElement !== edge) return;
+        e.preventDefault();
+        (e.shiftKey ? controls[controls.length - 1] : controls[0]).focus();
+    };
 
     useEffect(() => {
         if (!isCheckoutOpen || isProcessing) return;
@@ -206,6 +215,10 @@ const CheckoutOverlay = () => {
         }, PROCESSING_DELAY_MS);
     };
 
+    const isConfirmed = step === 'confirmed' && order;
+    const summary = isConfirmed
+        ? order
+        : { items: cart, subtotal: cartSubtotal, shipping: shippingCost, total: cartTotal };
     const currentStepIndex = STEPS.findIndex(s => s.id === step);
 
     return (
@@ -220,6 +233,7 @@ const CheckoutOverlay = () => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="checkout-title"
+                onKeyDown={handleTab}
                 data-lenis-prevent
             >
                 <button
@@ -231,120 +245,117 @@ const CheckoutOverlay = () => {
                     <FontAwesomeIcon icon={faTimes} />
                 </button>
 
-                <ol className="checkout-steps">
-                    {STEPS.map((s, index) => (
-                        <li
-                            key={s.id}
-                            className={`${index === currentStepIndex ? 'is-active' : ''} ${index < currentStepIndex ? 'is-complete' : ''}`}
-                            aria-current={index === currentStepIndex ? 'step' : undefined}
-                        >
-                            <span className="checkout-step-index">{index + 1}</span>
-                            {s.label}
-                        </li>
-                    ))}
-                </ol>
+                <div className="checkout-main">
+                    <ol className="checkout-steps">
+                        {STEPS.map((s, index) => (
+                            <li
+                                key={s.id}
+                                className={`${index === currentStepIndex ? 'is-active' : ''} ${index < currentStepIndex ? 'is-complete' : ''}`}
+                                aria-current={index === currentStepIndex ? 'step' : undefined}
+                            >
+                                {index + 1}. {s.label}
+                            </li>
+                        ))}
+                    </ol>
 
-                {step === 'shipping' && (
-                    <div className="checkout-step">
-                        <div className="step-header">
-                            <h2 id="checkout-title">Shipping details</h2>
-                            <p>
-                                {cartCount} {cartCount === 1 ? 'item' : 'items'} · <span>{formatPrice(cartTotal)}</span>
-                                <button type="button" className="text-btn" onClick={handleEditCart}>Edit cart</button>
-                            </p>
-                        </div>
-                        <form onSubmit={submitShipping} noValidate>
-                            <Field name="fullName" label="Full name" autoComplete="name"
-                                value={shipping.fullName} onChange={handleShippingChange} error={errors.fullName} />
-                            <Field name="email" label="Email" type="email" autoComplete="email"
-                                value={shipping.email} onChange={handleShippingChange} error={errors.email} />
-                            <Field name="address" label="Street address" autoComplete="street-address"
-                                value={shipping.address} onChange={handleShippingChange} error={errors.address} />
-                            <div className="form-row">
-                                <Field name="city" label="City" autoComplete="address-level2"
-                                    value={shipping.city} onChange={handleShippingChange} error={errors.city} />
-                                <Field name="postalCode" label="Postal code" autoComplete="postal-code"
-                                    value={shipping.postalCode} onChange={handleShippingChange} error={errors.postalCode} />
-                            </div>
-                            <Field name="country" label="Country" autoComplete="country-name"
-                                value={shipping.country} onChange={handleShippingChange} error={errors.country} />
-                            <button type="submit" className="action-btn">
-                                Continue to payment
-                            </button>
-                        </form>
-                    </div>
-                )}
-
-                {step === 'payment' && (
-                    <div className="checkout-step">
-                        <div className="step-header">
-                            <h2 id="checkout-title">Review & pay</h2>
-                        </div>
-
-                        <div className="ship-to">
-                            <div>
-                                <span className="ship-to-label">Ship to</span>
-                                <p>{shipping.fullName}, {shipping.address}, {shipping.city} {shipping.postalCode}, {shipping.country}</p>
-                            </div>
-                            <button type="button" className="text-btn" onClick={() => setStep('shipping')} disabled={isProcessing}>
-                                Edit
-                            </button>
-                        </div>
-
-                        <OrderSummary items={cart} subtotal={cartSubtotal} shipping={shippingCost} total={cartTotal} />
-
-                        <form onSubmit={submitPayment} noValidate>
-                            <Field name="cardNumber" label="Card number" inputMode="numeric" autoComplete="cc-number"
-                                placeholder="1234 5678 9012 3456" value={payment.cardNumber}
-                                onChange={handlePaymentChange} error={errors.cardNumber} disabled={isProcessing} />
-                            <div className="form-row">
-                                <Field name="expiry" label="Expiry" inputMode="numeric" autoComplete="cc-exp"
-                                    placeholder="MM/YY" value={payment.expiry}
-                                    onChange={handlePaymentChange} error={errors.expiry} disabled={isProcessing} />
-                                <Field name="cvc" label="CVC" inputMode="numeric" autoComplete="cc-csc"
-                                    placeholder="123" value={payment.cvc}
-                                    onChange={handlePaymentChange} error={errors.cvc} disabled={isProcessing} />
-                            </div>
-                            <p className="demo-note">
-                                <FontAwesomeIcon icon={faLock} />
-                                Demo store: no payment is taken. Use test card 4242 4242 4242 4242.
-                            </p>
-                            <div className="form-actions">
-                                <button
-                                    type="button"
-                                    className="secondary-btn"
-                                    onClick={() => setStep('shipping')}
-                                    disabled={isProcessing}
-                                    aria-label="Back to shipping"
-                                >
-                                    <FontAwesomeIcon icon={faArrowLeft} />
+                    {step === 'shipping' && (
+                        <div className="checkout-step">
+                            <h2 id="checkout-title">Where should we send it?</h2>
+                            <form onSubmit={submitShipping} noValidate>
+                                <Field name="fullName" label="Full name" autoComplete="name"
+                                    value={shipping.fullName} onChange={handleShippingChange} error={errors.fullName} />
+                                <Field name="email" label="Email" type="email" autoComplete="email"
+                                    value={shipping.email} onChange={handleShippingChange} error={errors.email} />
+                                <Field name="address" label="Street address" autoComplete="street-address"
+                                    value={shipping.address} onChange={handleShippingChange} error={errors.address} />
+                                <div className="form-row">
+                                    <Field name="city" label="City" autoComplete="address-level2"
+                                        value={shipping.city} onChange={handleShippingChange} error={errors.city} />
+                                    <Field name="postalCode" label="Postal code" autoComplete="postal-code"
+                                        value={shipping.postalCode} onChange={handleShippingChange} error={errors.postalCode} />
+                                </div>
+                                <Field name="country" label="Country" autoComplete="country-name"
+                                    value={shipping.country} onChange={handleShippingChange} error={errors.country} />
+                                <button type="submit" className="action-btn">
+                                    Continue to payment
                                 </button>
-                                <button type="submit" className="action-btn" disabled={isProcessing || cart.length === 0}>
-                                    {isProcessing ? 'Processing…' : `Pay ${formatPrice(cartTotal)}`}
-                                    {isProcessing && <div className="spinner"></div>}
+                            </form>
+                        </div>
+                    )}
+
+                    {step === 'payment' && (
+                        <div className="checkout-step">
+                            <h2 id="checkout-title">Review and pay</h2>
+
+                            <div className="ship-to">
+                                <div>
+                                    <span className="ship-to-label">Ship to</span>
+                                    <p>{shipping.fullName}, {shipping.address}, {shipping.city} {shipping.postalCode}, {shipping.country}</p>
+                                </div>
+                                <button type="button" className="text-btn" onClick={() => setStep('shipping')} disabled={isProcessing}>
+                                    Edit
                                 </button>
                             </div>
-                        </form>
-                    </div>
-                )}
 
-                {step === 'confirmed' && order && (
-                    <div className="checkout-step step-success">
-                        <div className="success-icon">
-                            <FontAwesomeIcon icon={faCheckCircle} />
+                            <form onSubmit={submitPayment} noValidate>
+                                <Field name="cardNumber" label="Card number" inputMode="numeric" autoComplete="cc-number"
+                                    placeholder="1234 5678 9012 3456" value={payment.cardNumber}
+                                    onChange={handlePaymentChange} error={errors.cardNumber} disabled={isProcessing} />
+                                <div className="form-row">
+                                    <Field name="expiry" label="Expiry" inputMode="numeric" autoComplete="cc-exp"
+                                        placeholder="MM/YY" value={payment.expiry}
+                                        onChange={handlePaymentChange} error={errors.expiry} disabled={isProcessing} />
+                                    <Field name="cvc" label="CVC" inputMode="numeric" autoComplete="cc-csc"
+                                        placeholder="123" value={payment.cvc}
+                                        onChange={handlePaymentChange} error={errors.cvc} disabled={isProcessing} />
+                                </div>
+                                <p className="demo-note">
+                                    <FontAwesomeIcon icon={faLock} />
+                                    Demo store: no payment is taken. Use test card 4242 4242 4242 4242.
+                                </p>
+                                <div className="form-actions">
+                                    <button
+                                        type="button"
+                                        className="secondary-btn"
+                                        onClick={() => setStep('shipping')}
+                                        disabled={isProcessing}
+                                    >
+                                        Back
+                                    </button>
+                                    <button type="submit" className="action-btn" disabled={isProcessing || cart.length === 0}>
+                                        {isProcessing ? 'Processing…' : `Pay ${formatPrice(cartTotal)}`}
+                                    </button>
+                                </div>
+                            </form>
                         </div>
-                        <h2 id="checkout-title">Order confirmed</h2>
-                        <p>Thanks, {order.shipTo.fullName.split(' ')[0]}. Your gear ships to {order.shipTo.city}, {order.shipTo.country}.</p>
-                        <div className="receipt-box">
-                            <span>Order number</span>
-                            <strong>{order.id}</strong>
+                    )}
+
+                    {isConfirmed && (
+                        <div className="checkout-step">
+                            <h2 id="checkout-title">Order confirmed</h2>
+                            <p className="checkout-thanks">Thanks, {order.shipTo.fullName.split(' ')[0]}. Your gear ships to {order.shipTo.city}, {order.shipTo.country}.</p>
+                            <div className="receipt-box">
+                                <span>Order number</span>
+                                <strong>{order.id}</strong>
+                            </div>
+                            <button type="button" className="action-btn" onClick={closeCheckout}>
+                                Continue shopping
+                            </button>
                         </div>
-                        <OrderSummary items={order.items} subtotal={order.subtotal} shipping={order.shipping} total={order.total} />
-                        <button className="action-btn" onClick={closeCheckout}>
-                            Continue shopping
-                        </button>
+                    )}
+                </div>
+
+                <aside className="checkout-side" aria-labelledby="checkout-order-title">
+                    <div className="checkout-side-header">
+                        <h3 id="checkout-order-title">Your order</h3>
+                        {!isConfirmed && (
+                            <button type="button" className="text-btn" onClick={handleEditCart} disabled={isProcessing}>
+                                Edit cart
+                            </button>
+                        )}
                     </div>
-                )}
+                    <OrderSummary {...summary} />
+                </aside>
             </div>
         </div>
     );

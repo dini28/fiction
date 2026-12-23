@@ -1,12 +1,8 @@
 .checkout-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
     height: 100dvh;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.8);
     z-index: 3000;
     display: none;
     align-items: center;
@@ -15,184 +11,146 @@
     opacity: 0;
 }
 
+/* Form on cream, order on black */
 .checkout-modal {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     width: 100%;
-    max-width: 520px;
+    max-width: 1080px;
     max-height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-    background: var(--color-darker-bg);
-    border: 1px solid rgba(255, 70, 85, 0.3);
-    padding: 36px 40px 40px;
-    position: relative;
-    box-shadow: 0 0 50px rgba(255, 70, 85, 0.15);
-    border-radius: 4px;
+    background: #ece8e1;
+    color: #000;
+}
+
+.checkout-main {
+    padding: 2.25rem 2.5rem 2.5rem;
+}
+
+.checkout-side {
+    padding: 2.25rem 2rem 2.5rem;
+    background: #000;
+    color: #ece8e1;
+}
+
+.checkout-modal button,
+.checkout-modal input {
+    font-family: inherit;
+}
+
+.checkout-modal :is(button, input):focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+}
+
+.checkout-side button:focus-visible,
+.close-checkout-btn:focus-visible {
+    outline-color: #ece8e1;
 }
 
 .close-checkout-btn {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    background: transparent;
-    border: none;
-    color: var(--color-text-gray);
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: color 0.2s;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #ece8e1;
+    background: #000;
+    color: #ece8e1;
+    font-size: 1.25rem;
 }
 
 .close-checkout-btn:hover:not(:disabled) {
-    color: var(--color-primary);
+    background: #ece8e1;
+    color: #000;
 }
 
-.close-checkout-btn:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
+.checkout-modal button:disabled {
+    opacity: 0.5;
 }
 
-/* Step indicator */
+/* --- Steps --- */
 .checkout-steps {
-    display: flex;
-    gap: 6px;
-    margin: 0 40px 28px 0;
-    padding: 0;
     list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 2rem;
 }
 
 .checkout-steps li {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 2px solid #333;
-    font-size: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: 6px solid #bdb8ae;
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-gray);
-    transition: border-color 0.3s, color 0.3s;
 }
 
 .checkout-steps li.is-active,
 .checkout-steps li.is-complete {
     border-color: var(--color-primary);
-    color: var(--color-text-white);
 }
 
-.checkout-step-index {
-    display: grid;
-    place-items: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #333;
-    font-size: 0.7rem;
+.checkout-steps li.is-active {
+    font-weight: 800;
 }
 
-.checkout-steps li.is-active .checkout-step-index,
-.checkout-steps li.is-complete .checkout-step-index {
-    background: var(--color-primary);
+.checkout-step h2 {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
 }
 
-/* Step header */
-.checkout-modal .step-header {
-    margin-bottom: 24px;
-}
-
-.checkout-modal .step-header h2,
-.step-success h2 {
-    font-family: 'Bruno Ace SC', sans-serif;
-    color: white;
-    font-size: 1.5rem;
-    margin: 0 0 8px;
-}
-
-.checkout-modal .step-header p {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    color: var(--color-text-gray);
-    font-size: 0.9rem;
-}
-
-.checkout-modal .step-header p span {
-    color: var(--color-text-white);
-    font-weight: bold;
-}
-
-.checkout-modal .text-btn {
-    margin-left: auto;
-    padding: 0;
-    background: none;
-    border: none;
-    color: var(--color-primary);
-    font-family: 'Turret Road', sans-serif;
-    font-size: 0.85rem;
+.checkout-thanks {
+    margin-top: 0.9rem;
+    font-size: 1.125rem;
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    cursor: pointer;
+    line-height: 1.5;
 }
 
-.checkout-modal .text-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-/* Form */
+/* --- Form --- */
 .checkout-modal form {
-    margin-top: 24px;
-}
-
-.checkout-modal .form-group {
-    margin-bottom: 18px;
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .checkout-modal .form-row {
-    display: flex;
-    gap: 16px;
-}
-
-.checkout-modal .form-row .form-group {
-    flex: 1;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
 .checkout-modal label {
     display: block;
-    color: var(--color-text-gray);
-    font-family: 'Turret Road', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+    font-weight: 800;
 }
 
 .checkout-modal input {
     width: 100%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 12px;
-    color: white;
-    font-family: 'Turret Road', sans-serif;
-    font-size: 1rem;
-    border-radius: 4px;
-    transition: border-color 0.3s;
+    min-height: 48px;
+    padding: 0 0.9rem;
+    border: 2px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-size: 1.0625rem;
+    font-weight: 700;
 }
 
-.checkout-modal input:focus {
-    outline: none;
-    border-color: var(--color-primary);
-    box-shadow: 0 0 10px rgba(255, 70, 85, 0.2);
+.checkout-modal input::placeholder {
+    color: #6b6862;
 }
 
-.checkout-modal input[aria-invalid="true"] {
-    border-color: var(--color-primary);
+.checkout-modal input[aria-invalid='true'] {
+    border-color: #c00d1e;
 }
 
 .checkout-modal input:disabled {
@@ -200,273 +158,206 @@
 }
 
 .field-error {
-    margin: 6px 0 0;
-    color: var(--color-primary);
-    font-size: 0.8rem;
+    margin-top: 0.35rem;
+    color: #a80a19;
+    font-size: 1rem;
+    font-weight: 800;
 }
 
 .demo-note {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 4px 0 12px;
-    color: var(--color-text-gray);
-    font-size: 0.8rem;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
 }
 
 .form-actions {
     display: flex;
-    gap: 10px;
+    gap: 0.75rem;
+}
+
+.checkout-modal .action-btn,
+.checkout-modal .secondary-btn {
+    min-height: 56px;
+    padding: 0 1.75rem;
+    border: 0;
+    background: var(--color-primary);
+    color: #000;
+    font-size: 1.125rem;
+    font-weight: 800;
 }
 
 .form-actions .action-btn {
     flex: 1;
 }
 
-/* Buttons */
-.checkout-modal .action-btn {
-    width: 100%;
-    padding: 15px;
-    background: var(--color-primary);
-    border: none;
-    color: white;
-    font-family: 'Bruno Ace SC', sans-serif;
-    font-size: 1rem;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: background 0.3s;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.checkout-modal .action-btn:hover:not(:disabled) {
-    background: var(--color-primary-dark);
-}
-
-.checkout-modal .action-btn:disabled {
-    opacity: 0.7;
-    cursor: wait;
-}
-
-.secondary-btn {
-    flex-shrink: 0;
-    width: 52px;
-    margin-top: 10px;
+.checkout-modal .secondary-btn {
+    border: 2px solid #000;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: var(--color-text-white);
-    cursor: pointer;
-    transition: border-color 0.2s;
 }
 
-.secondary-btn:hover:not(:disabled) {
-    border-color: var(--color-primary);
+.checkout-modal :is(.action-btn, .secondary-btn):hover:not(:disabled) {
+    background: #000;
+    color: #ece8e1;
 }
 
-.secondary-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+.checkout-modal .text-btn {
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.25em;
 }
 
-.spinner {
-    width: 20px;
-    height: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top: 2px solid white;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
+.checkout-modal .text-btn:hover:not(:disabled) {
+    text-decoration-color: currentColor;
 }
 
-@keyframes spin {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* Ship-to + order summary */
 .ship-to {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.ship-to-label {
-    font-size: 0.72rem;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-gray);
+    line-height: 1.45;
 }
 
 .ship-to p {
-    margin: 4px 0 0;
-    color: var(--color-text-white);
-    font-size: 0.9rem;
-    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
-.order-summary {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.02);
+.ship-to-label {
+    font-weight: 800;
+}
+
+/* --- Order --- */
+.checkout-side-header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    min-height: 48px;
+    padding-right: 4rem;
+}
+
+.checkout-side-header h3 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
 .order-lines {
-    margin: 0;
-    padding: 6px 16px;
     list-style: none;
-    max-height: 200px;
-    overflow-y: auto;
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
 .order-lines li {
-    display: flex;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    font-size: 0.85rem;
-}
-
-.order-lines li + li {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 0.9rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.25;
 }
 
 .order-lines img {
-    width: 40px;
-    height: 40px;
+    display: block;
+    width: 64px;
+    height: 64px;
     object-fit: cover;
-    flex-shrink: 0;
-}
-
-.order-line-name {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    color: var(--color-text-white);
-    font-weight: 700;
 }
 
 .order-line-name small {
-    color: var(--color-text-gray);
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 1rem;
     font-weight: 500;
 }
 
-.order-line-price {
-    color: var(--color-text-white);
-}
-
 .order-totals {
-    margin: 0;
-    padding: 12px 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid #ece8e1;
 }
 
 .order-totals div {
     display: flex;
     justify-content: space-between;
-    font-size: 0.85rem;
-    color: var(--color-text-gray);
+    align-items: baseline;
+    font-size: 1.0625rem;
+    font-weight: 700;
 }
 
 .order-totals dd {
     margin: 0;
-    color: var(--color-text-white);
 }
 
 .order-totals .order-total {
-    padding-top: 8px;
-    margin-top: 2px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-family: 'Bruno Ace SC', sans-serif;
-    font-size: 1rem;
-    color: var(--color-text-white);
+    margin-top: 0.35rem;
+    font-size: 1.75rem;
+    font-weight: 800;
 }
 
-.order-totals .order-total dd {
-    color: var(--color-primary);
-}
-
-/* Confirmation */
-.step-success {
-    text-align: center;
-}
-
-.step-success > p {
-    color: var(--color-text-gray);
-}
-
-.step-success .order-summary {
-    text-align: left;
-    margin-bottom: 10px;
-}
-
-.success-icon {
-    font-size: 3.5rem;
-    color: var(--color-secondary);
-    margin-bottom: 16px;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.1);
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
+/* --- Confirmation --- */
 .receipt-box {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 15px;
-    border-radius: 4px;
-    margin: 20px 0;
-    font-family: 'Bruno Ace SC', sans-serif;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+    margin: 1.75rem 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
 }
 
 .receipt-box strong {
-    color: var(--color-primary);
-    font-size: 1.2rem;
-    letter-spacing: 2px;
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+@media (max-width: 800px) {
+    .checkout-overlay {
+        padding: 0;
+    }
+
+    .checkout-modal {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        height: 100%;
+    }
+
+    .checkout-main {
+        padding: 5.25rem 1.25rem 2rem;
+    }
+
+    .checkout-side {
+        padding: 2rem 1.25rem 2.5rem;
+    }
+
+    .checkout-side-header {
+        padding-right: 0;
+    }
+
+    .close-checkout-btn {
+        top: 1rem;
+        right: 1.25rem;
+    }
 }
 
 @media (max-width: 480px) {
-    .checkout-modal {
-        padding: 28px 20px 24px;
-    }
-
-    .checkout-steps li {
-        font-size: 0.65rem;
-    }
-
-    .checkout-modal .form-row {
-        flex-direction: column;
-        gap: 0;
+    .checkout-modal .action-btn,
+    .checkout-modal .secondary-btn {
+        padding: 0 1.25rem;
     }
 }

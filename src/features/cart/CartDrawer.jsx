@@ -65,6 +65,13 @@ const CartDrawer = () => {
         if (!isCartOpen) return;
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') closeCart();
+            if (e.key !== 'Tab') return;
+            // Keep Tab inside the open cart
+            const controls = drawerRef.current.querySelectorAll('a[href], button:not(:disabled)');
+            const edge = e.shiftKey ? controls[0] : controls[controls.length - 1];
+            if (document.activeElement !== edge) return;
+            e.preventDefault();
+            (e.shiftKey ? controls[controls.length - 1] : controls[0]).focus();
         };
         document.addEventListener('keydown', handleKeyDown);
         return () => document.removeEventListener('keydown', handleKeyDown);
@@ -184,7 +191,6 @@ const CartDrawer = () => {
                         </dl>
                         <button className="checkout-btn" onClick={openCheckout}>
                             Checkout
-                            <div className="btn-scanline"></div>
                         </button>
                         <button className="continue-btn" onClick={closeCart}>
                             Continue shopping
