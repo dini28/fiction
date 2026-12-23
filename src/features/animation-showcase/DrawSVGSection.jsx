@@ -7,6 +7,13 @@ import './DrawSVGSection.css';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
+const pipelineSteps = [
+    { label: 'CONCEPT', x: 250, y: 300, labelY: 345 },
+    { label: 'PROTOTYPE', x: 500, y: 150, labelY: 108 },
+    { label: 'PLAYTEST', x: 550, y: 450, labelY: 495 },
+    { label: 'LAUNCH', x: 800, y: 300, labelY: 345 }
+];
+
 const DrawSVGSection = () => {
     const sectionRef = useRef(null);
     const containerRef = useRef(null);
@@ -106,8 +113,8 @@ const DrawSVGSection = () => {
     return (
         <section className="draw-svg-section" ref={sectionRef}>
             <div className="draw-svg-content">
-                <h2 className="draw-svg-title">SYSTEM BLUEPRINT</h2>
-                <p className="draw-svg-subtitle">CORE ARCHITECTURE V2.0</p>
+                <h2 className="draw-svg-title">HOW WE BUILD</h2>
+                <p className="draw-svg-subtitle">FROM CONCEPT TO LAUNCH</p>
             </div>
 
             <div className="draw-svg-container" ref={containerRef}>
@@ -163,29 +170,15 @@ const DrawSVGSection = () => {
                         <circle ref={pulseRef} r="6" fill="#fff" filter="url(#glow)" opacity="0.8" />
 
                         {/* Hex Nodes */}
-                        <g transform="translate(250, 300)" className="hex-node" opacity="0" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-                            <path d="M-10 -17 L10 -17 L20 0 L10 17 L-10 17 L-20 0 Z" fill="#050505" stroke="#ff4655" strokeWidth="2" />
-                            <circle r="3" fill="#ff4655" />
-                        </g>
-                        <text x="250" y="340" textAnchor="middle" className="hex-label" opacity="0" fill="#fff" fontSize="12" fontFamily="Bruno Ace SC">SOURCE</text>
-
-                        <g transform="translate(500, 150)" className="hex-node" opacity="0" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-                            <path d="M-10 -17 L10 -17 L20 0 L10 17 L-10 17 L-20 0 Z" fill="#050505" stroke="#ff4655" strokeWidth="2" />
-                            <circle r="3" fill="#ff4655" />
-                        </g>
-                        <text x="500" y="110" textAnchor="middle" className="hex-label" opacity="0" fill="#fff" fontSize="12" fontFamily="Bruno Ace SC">PROCESS</text>
-
-                        <g transform="translate(550, 450)" className="hex-node" opacity="0" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-                            <path d="M-10 -17 L10 -17 L20 0 L10 17 L-10 17 L-20 0 Z" fill="#050505" stroke="#ff4655" strokeWidth="2" />
-                            <circle r="3" fill="#ff4655" />
-                        </g>
-                        <text x="550" y="490" textAnchor="middle" className="hex-label" opacity="0" fill="#fff" fontSize="12" fontFamily="Bruno Ace SC">ANALYZE</text>
-
-                        <g transform="translate(800, 300)" className="hex-node" opacity="0" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-                            <path d="M-10 -17 L10 -17 L20 0 L10 17 L-10 17 L-20 0 Z" fill="#050505" stroke="#ff4655" strokeWidth="2" />
-                            <circle r="3" fill="#ff4655" />
-                        </g>
-                        <text x="800" y="340" textAnchor="middle" className="hex-label" opacity="0" fill="#fff" fontSize="12" fontFamily="Bruno Ace SC">OUTPUT</text>
+                        {pipelineSteps.map(step => (
+                            <g key={step.label}>
+                                <g transform={`translate(${step.x}, ${step.y})`} className="hex-node" opacity="0" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+                                    <path d="M-10 -17 L10 -17 L20 0 L10 17 L-10 17 L-20 0 Z" fill="#050505" stroke="#ff4655" strokeWidth="2" />
+                                    <circle r="3" fill="#ff4655" />
+                                </g>
+                                <text x={step.x} y={step.labelY} textAnchor="middle" className="hex-label" opacity="0" fill="#fff" fontSize="18" fontFamily="Bruno Ace SC">{step.label}</text>
+                            </g>
+                        ))}
                     </g>
                 </svg>
             </div>
